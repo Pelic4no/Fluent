@@ -27,12 +27,18 @@ window.CONTENT_FILES = [
   'rel-a2-01.js',   // Small Talk: Starting and Ending Conversations
   'rel-a2-02.js',   // Making and Refusing Invitations
   'rel-a2-03.js',   // Apologizing and Making Excuses
+  'foo-a2-01.js',   // At the Restaurant: Full Experience
+  'hom-a2-01.js',   // Household Problems
+  'tec-a2-01.js',   // Apps, Accounts and Passwords
+  'hea-a2-01.js',   // At the Doctor's: Describing Symptoms
 
   /* ---------- B1 ---------- */
   'ptx-b1-01.js',   // Present Perfect vs Past Simple        ⭐ PTX
   'wrk-b1-01.js',   // Writing Professional Emails
   'pro-b1-03.js',   // Connected Speech: Linking and Elision ⭐ PRO
   'day-b1-04.js',   // Complaining About Everyday Annoyances
+  'day-b1-03.js',   // Telling Anecdotes
+  'rel-b1-03.js',   // Giving Advice to a Friend
 
   /* ---------- B2 ---------- */
   'fun-b2-03.js',   // Hedging: Saying Things Cautiously     ⭐ FUN
