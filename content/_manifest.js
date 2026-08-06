@@ -16,17 +16,23 @@ window.CONTENT_FILES = [
   'fun-a1-01.js',   // Asking for Help and Repetition        ⭐ FUN
   'ptx-a1-01.js',   // I have 25 years: Age, Hunger, Cold    ⭐ PTX
   'pro-a1-03.js',   // No Extra Vowels: stop, speak, desk    ⭐ PRO
+  'day-a1-05.js',   // Days, Weeks and Making Plans
+  'trv-a1-04.js',   // Asking for Directions
 
   /* ---------- A2 ---------- */
   'fun-a2-03.js',   // Making Requests and Complaints Politely ⭐ FUN
   'foo-a2-04.js',   // Something's Wrong With My Order
   'emo-a2-01.js',   // Basic Feelings and Moods
   'wrk-a2-01.js',   // Jobs and Workplaces
+  'rel-a2-01.js',   // Small Talk: Starting and Ending Conversations
+  'rel-a2-02.js',   // Making and Refusing Invitations
+  'rel-a2-03.js',   // Apologizing and Making Excuses
 
   /* ---------- B1 ---------- */
   'ptx-b1-01.js',   // Present Perfect vs Past Simple        ⭐ PTX
   'wrk-b1-01.js',   // Writing Professional Emails
   'pro-b1-03.js',   // Connected Speech: Linking and Elision ⭐ PRO
+  'day-b1-04.js',   // Complaining About Everyday Annoyances
 
   /* ---------- B2 ---------- */
   'fun-b2-03.js',   // Hedging: Saying Things Cautiously     ⭐ FUN
