@@ -30,8 +30,8 @@ A plataforma sempre tenta usar uma voz americana e uma britânica, porque o Docu
 
 ### Estrutura
 - **386 módulos catalogados** em 30 categorias, exatamente como no Documento 3, com nível, trilha (central/eletiva) e pré-requisito.
-- **23 módulos escritos por extenso e jogáveis**, cobrindo Pre-A1 → C1 (lista no fim deste arquivo).
-- **228 itens lexicais** e mais de 60 registros de interferência PT→EN no repositório.
+- **29 módulos escritos por extenso e jogáveis**, cobrindo Pre-A1 → C1 (lista no fim deste arquivo).
+- **288 itens lexicais** e mais de 80 registros de interferência PT→EN no repositório.
 
 ### As 14 seções de cada módulo (Documento 4)
 Cabeçalho e objetivos · Ativação · Listening principal · Texto principal · Compreensão · Noticing de chunks · Pronúncia · Gramática contextualizada · Armadilha PT→EN · Jogos · Construção de frases · Shadowing · Tarefa de produção · Fechamento e envio ao SRS.
@@ -75,7 +75,7 @@ Sendo direto sobre os limites:
 
 | Item | Situação |
 |---|---|
-| **Os outros 363 módulos** | Estão catalogados e visíveis no mapa, marcados como "em breve". O conteúdo precisa ser escrito um a um. |
+| **Os outros 357 módulos** | Estão catalogados e visíveis no mapa, marcados como "em breve". O conteúdo precisa ser escrito um a um. |
 | **Roleplay com IA (Doc 5 §C7)** | Exigiria uma chave de API e conexão. Fora do escopo "roda local sem depender de nada". |
 | **Avaliação automática de pronúncia por fonema** | O reconhecimento de fala do navegador devolve texto, não fonemas. A pronúncia é trabalhada por percepção (pares mínimos), shadowing e autogravação. |
 | **Áudio humano autêntico** | Usa TTS neural do sistema. O Documento 4 §7 recomenda TTS para A1–A2 e áudio humano a partir do B1 — a segunda metade fica pendente. |
@@ -115,10 +115,16 @@ Tudo vive no `localStorage` do seu navegador. Nada trafega pela rede.
 | A2 | REL-A2-01 | Small Talk: Starting and Ending Conversations | Relacionamentos |
 | A2 | REL-A2-02 | Making and Refusing Invitations | Relacionamentos |
 | A2 | REL-A2-03 | Apologizing and Making Excuses | Relacionamentos |
+| A2 | FOO-A2-01 | At the Restaurant: Full Experience | Comida |
+| A2 | HOM-A2-01 | Household Problems | Casa |
+| A2 | TEC-A2-01 | Apps, Accounts and Passwords | Tecnologia |
+| A2 | HEA-A2-01 | At the Doctor's: Describing Symptoms | Saúde |
 | B1 | PTX-B1-01 | Present Perfect vs Past Simple | ⭐ Interferência PT→EN |
 | B1 | WRK-B1-01 | Writing Professional Emails | Trabalho |
 | B1 | PRO-B1-03 | Connected Speech: *gonna, wanna, gotta* | ⭐ Pronúncia |
 | B1 | DAY-B1-04 | Complaining About Everyday Annoyances | Cotidiano |
+| B1 | DAY-B1-03 | Telling Anecdotes | Cotidiano |
+| B1 | REL-B1-03 | Giving Advice to a Friend | Relacionamentos |
 | B2 | FUN-B2-03 | Hedging: Saying Things Cautiously | ⭐ Funções |
 | C1 | FUN-C1-01 | Implicature: Saying Without Saying | ⭐ Funções |
 
