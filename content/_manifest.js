@@ -1,0 +1,36 @@
+/* =========================================================
+   _manifest.js — lista dos arquivos de conteúdo a carregar
+   Para adicionar um módulo novo: crie o .js nesta pasta e
+   acrescente o nome do arquivo aqui. Mais nada.
+   Veja COMO-ADICIONAR-CONTEUDO.md na raiz do projeto.
+   ========================================================= */
+window.CONTENT_FILES = [
+  /* ---------- Pre-A1 ---------- */
+  'day-p0-01.js',   // Survival English: Your First 20 Phrases
+
+  /* ---------- A1 ---------- */
+  'day-a1-01.js',   // Introducing Yourself
+  'foo-a1-02.js',   // Ordering at a Café
+  'trv-a1-01.js',   // At the Airport: Check-in and Security
+  'rel-a1-01.js',   // Greetings and Goodbyes
+  'fun-a1-01.js',   // Asking for Help and Repetition        ⭐ FUN
+  'ptx-a1-01.js',   // I have 25 years: Age, Hunger, Cold    ⭐ PTX
+  'pro-a1-03.js',   // No Extra Vowels: stop, speak, desk    ⭐ PRO
+
+  /* ---------- A2 ---------- */
+  'fun-a2-03.js',   // Making Requests and Complaints Politely ⭐ FUN
+  'foo-a2-04.js',   // Something's Wrong With My Order
+  'emo-a2-01.js',   // Basic Feelings and Moods
+  'wrk-a2-01.js',   // Jobs and Workplaces
+
+  /* ---------- B1 ---------- */
+  'ptx-b1-01.js',   // Present Perfect vs Past Simple        ⭐ PTX
+  'wrk-b1-01.js',   // Writing Professional Emails
+  'pro-b1-03.js',   // Connected Speech: Linking and Elision ⭐ PRO
+
+  /* ---------- B2 ---------- */
+  'fun-b2-03.js',   // Hedging: Saying Things Cautiously     ⭐ FUN
+
+  /* ---------- C1 ---------- */
+  'fun-c1-01.js'    // Implicature: Saying Without Saying    ⭐ FUN
+];
