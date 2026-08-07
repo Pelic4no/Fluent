@@ -49,6 +49,7 @@ window.CONTENT_FILES = [
   /* ---------- B1 ---------- */
   'ptx-b1-01.js',   // Present Perfect vs Past Simple        ⭐ PTX
   'wrk-b1-01.js',   // Writing Professional Emails
+  'wrk-b1-02.js',   // Job Interviews: Answering Common Questions
   'pro-b1-03.js',   // Connected Speech: Linking and Elision ⭐ PRO
   'day-b1-04.js',   // Complaining About Everyday Annoyances
   'day-b1-03.js',   // Telling Anecdotes
