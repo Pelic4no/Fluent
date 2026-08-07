@@ -58,6 +58,14 @@
     Store.load();
     applyTheme();
 
+    // Durabilidade do progresso: restaura de progress.json se o disco
+    // tiver algo mais novo, e liga o espelhamento automático. Roda antes
+    // de qualquer tela aparecer, para o aluno nunca ver dado velho.
+    if (global.Sync) {
+      try { await Sync.init(); }
+      catch (e) { console.warn('Sync indisponível; seguindo só com o navegador.', e); }
+    }
+
     // carrega os módulos de conteúdo declarados no manifesto
     await Content.loadAll(global.CONTENT_FILES || []);
 
