@@ -364,6 +364,7 @@
           el('div', { class: 'row' }, [
             el('div', { style: { flex: 1 } }, [
               el('div', { style: { fontSize: '19px', fontWeight: 700 }, text: it.form }),
+              it.ipa ? el('div', { class: 'pron-say', text: '≈ ' + U.respell(it.ipa) }) : null,
               it.ipa ? el('div', { class: 'item-ipa', text: it.ipa }) : null,
               el('div', { class: 'item-pt', text: it.meaning_pt || it.meaning_en })
             ]),

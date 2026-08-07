@@ -429,13 +429,26 @@
   /* =======================================================
      6. Noticing — a seção central
      ======================================================= */
+  /* Pronúncia: a leitura aproximada em português vem primeiro e em destaque,
+     porque é a única que o aluno consegue ler em voz alta; o IPA fica ao lado
+     como referência precisa para quem já o conhece (ou vier a aprender). */
+  function pronBlock(ipa) {
+    const say = U.respell(ipa);
+    const box = el('div', { class: 'pron' });
+    if (say) box.append(el('div', { class: 'pron-say', title: 'Pronúncia aproximada — MAIÚSCULA é a sílaba forte' }, [
+      el('span', { class: 'pron-tilde', text: '≈ ' }), el('span', { text: say })
+    ]));
+    box.append(el('div', { class: 'item-ipa', title: 'Alfabeto Fonético Internacional', text: ipa }));
+    return box;
+  }
+
   function itemCard(it, compact) {
     const c = el('div', { class: 'item-card' });
     c.append(el('div', { class: 'row' }, [
       el('div', { class: 'item-form', style: { flex: 1 }, text: it.form }),
       Exercises.audioBtn(it.form, { rate: .95 })
     ]));
-    if (it.ipa) c.append(el('div', { class: 'item-ipa', text: it.ipa }));
+    if (it.ipa) c.append(pronBlock(it.ipa));
     const meta = el('div', { class: 'row wrap' }, [
       el('span', { class: 'pill', text: typeLabel(it.type) }),
       it.register ? el('span', { class: 'pill ghost', text: regLabel(it.register) }) : null,
@@ -504,7 +517,9 @@
         const opts = el('div', { class: 'row' });
         [['a', mp.a, mp.ipa_a], ['b', mp.b, mp.ipa_b]].forEach(([k, w, ipa]) => {
           const btn = el('button', { class: 'opt', style: { flex: 1, justifyContent: 'center', flexDirection: 'column', gap: '2px' } }, [
-            el('b', { text: w }), ipa ? el('span', { class: 'item-ipa', text: ipa }) : null
+            el('b', { text: w }),
+            ipa ? el('span', { class: 'pron-say', text: '≈ ' + U.respell(ipa) }) : null,
+            ipa ? el('span', { class: 'item-ipa', text: ipa }) : null
           ]);
           btn.addEventListener('click', () => {
             if (opts.dataset.lock) return; opts.dataset.lock = '1';
@@ -524,7 +539,8 @@
         p.minimal_pairs.forEach(mp => {
           prod.append(el('div', { class: 'card tight row', style: { marginBottom: '8px' } }, [
             el('div', { style: { flex: 1 } }, [
-              el('div', { html: '<b>' + esc(mp.a) + '</b> <span class="item-ipa">' + esc(mp.ipa_a || '') + '</span> &nbsp;×&nbsp; <b>' + esc(mp.b) + '</b> <span class="item-ipa">' + esc(mp.ipa_b || '') + '</span>' }),
+              el('div', { html: '<b>' + esc(mp.a) + '</b> <span class="pron-say">≈ ' + esc(U.respell(mp.ipa_a || '')) + '</span> &nbsp;×&nbsp; <b>' + esc(mp.b) + '</b> <span class="pron-say">≈ ' + esc(U.respell(mp.ipa_b || '')) + '</span>' }),
+              el('div', { class: 'item-ipa', text: (mp.ipa_a || '') + (mp.ipa_b ? '  ×  ' + mp.ipa_b : '') }),
               mp.pt ? el('div', { class: 'small muted', text: mp.pt }) : null
             ]),
             Exercises.audioBtn(mp.a + '... ' + mp.b, { rate: .75 })
