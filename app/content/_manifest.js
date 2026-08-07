@@ -10,6 +10,15 @@ window.CONTENT_FILES = [
 
   /* ---------- A1 ---------- */
   'day-a1-01.js',   // Introducing Yourself
+  'day-a1-02.js',   // Numbers, Time and Dates
+  'day-a1-03.js',   // My Daily Routine
+  'foo-a1-01.js',   // Food and Drink Basics
+  'sho-a1-01.js',   // Prices and Paying
+  'tra-a1-02.js',   // Taking a Taxi or Rideshare
+  'hea-a1-01.js',   // Parts of the Body and Basic Symptoms
+  'trv-a1-03.js',   // Hotel Check-in
+  'fun-a1-03.js',   // Yes / No / Maybe: Answering Naturally   ⭐ FUN
+  'bod-a1-01.js',   // Clothes and Colors
   'foo-a1-02.js',   // Ordering at a Café
   'trv-a1-01.js',   // At the Airport: Check-in and Security
   'rel-a1-01.js',   // Greetings and Goodbyes
