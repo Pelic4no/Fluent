@@ -151,11 +151,80 @@
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+  /* ---------- Pronúncia aproximada em português ----------
+     Converte IPA numa grafia que um brasileiro consegue LER em voz alta.
+     O IPA continua exibido ao lado: é preciso, mas ilegível para quem
+     nunca o estudou — e ninguém aprende pronúncia com um símbolo que
+     não sabe ler. A sílaba tônica sai em MAIÚSCULA, que é a informação
+     que o aprendiz brasileiro mais erra (Doc 4 §7).
+
+     É aproximação deliberada, não transcrição: alguns sons do inglês
+     não existem em português e nenhuma grafia os representa direito.
+     Os dois casos sem equivalente ficam explícitos como "th" e "dh". */
+  const IPA_PT = [
+    // ditongos e vogais longas primeiro (casamento mais longo vence)
+    ['aɪ', 'ái'], ['eɪ', 'êi'], ['ɔɪ', 'ói'], ['aʊ', 'áu'], ['əʊ', 'ôu'], ['oʊ', 'ôu'],
+    ['ɪə', 'iâr'], ['eə', 'ér'], ['ʊə', 'uâr'], ['ɛə', 'ér'],
+    ['iː', 'í'], ['uː', 'ú'], ['ɔː', 'ó'], ['ɜː', 'âr'], ['ɑː', 'á'],
+    ['ɝ', 'âr'], ['ɚ', 'âr'], ['ɔ˞', 'ór'],
+    // africadas antes das fricativas soltas
+    ['tʃ', 'tch'], ['dʒ', 'dj'],
+    // consoantes
+    ['θ', 'th'], ['ð', 'dh'], ['ʃ', 'ch'], ['ʒ', 'j'], ['ŋ', 'ng'],
+    ['h', 'r'], ['ɹ', 'r'], ['ɾ', 'r'], ['ɫ', 'l'], ['ɡ', 'g'],
+    ['j', 'i'], ['w', 'u'], ['ʔ', ''],
+    // vogais curtas
+    ['æ', 'é'], ['ʌ', 'a'], ['ə', 'â'], ['ɒ', 'ó'], ['ɑ', 'á'], ['ɔ', 'ó'],
+    ['ɪ', 'i'], ['ʊ', 'u'], ['ɛ', 'é'], ['e', 'é'], ['i', 'i'], ['u', 'u'],
+    ['o', 'ô'], ['a', 'a'],
+    // marcas silábicas que não viram som
+    ['ˑ', ''], ['̩', ''], ['̯', ''], ['ʰ', ''], ['ˠ', ''], ['̃', ''], ['.', '']
+  ];
+
+  const PT_VOWEL = /[aáàâãeéêiíoóôõuúü]/i;
+
+  /* respell('/ˈθæŋk juː ˈveri ˈmʌtʃ/') → 'THÉNK iú VÉRi MATCH' */
+  function respell(ipa) {
+    if (!ipa) return '';
+    let s = String(ipa).replace(/^[\/\[]|[\/\]]$/g, '').trim();
+    if (!s) return '';
+    let out = '', stressed = false, sawVowel = false;
+    for (let i = 0; i < s.length;) {
+      const ch = s[i];
+      // acento primário liga o caixa-alta; secundário e espaço desligam
+      if (ch === 'ˈ') { stressed = true; sawVowel = false; i++; continue; }
+      if (ch === 'ˌ') { stressed = false; i++; continue; }
+      if (ch === ' ' || ch === '-') { stressed = false; out += (ch === '-' ? '-' : ' '); i++; continue; }
+
+      let hit = null;
+      for (const [k, v] of IPA_PT) {
+        if (s.startsWith(k, i)) { hit = [k, v]; break; }
+      }
+      let piece = hit ? hit[1] : ch;
+      const len = hit ? hit[0].length : 1;
+
+      // /ŋ/ diante de k/g já soa nasal: "thingk" vira "think"
+      if (hit && hit[0] === 'ŋ' && /[kɡg]/.test(s[i + len] || '')) piece = 'n';
+
+      // a tônica cobre só a própria sílaba: ao chegar a vogal seguinte, encerra.
+      // /w/ e /j/ viram "u"/"i" na grafia, mas são glides — não contam como núcleo
+      const isGlide = hit && (hit[0] === 'w' || hit[0] === 'j');
+      if (piece && !isGlide && PT_VOWEL.test(piece[0])) {
+        if (stressed && sawVowel) stressed = false;
+        else if (stressed) sawVowel = true;
+      }
+
+      out += stressed ? piece.toUpperCase() : piece;
+      i += len;
+    }
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
   global.U = {
     el, $, $$, clear, esc,
     shuffle, pick, sample, clamp, seededRandom, seededShuffle,
     DAY_MS, today, dayKey, fromDayKey, daysBetween, addDays, fmtDate, fmtInterval, fmtMin,
     normalize, lev, answerMatch, words, wordCount, titleCase, bareWord,
-    pct, fmtNum, debounce, sleep
+    pct, fmtNum, debounce, sleep, respell
   };
 })(window);
