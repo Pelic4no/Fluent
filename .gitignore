@@ -17,3 +17,11 @@ __pycache__/
 # Local env (never commit secrets)
 .env
 .env.*
+
+# Progresso do usuário — nunca versionar
+progress.json
+progress.json.bak
+progress.json.tmp
+
+# Binário compilado: distribuído via Releases, não pelo repositório
+Fluent.exe
