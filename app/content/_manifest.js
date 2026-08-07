@@ -40,6 +40,11 @@ window.CONTENT_FILES = [
   'hom-a2-01.js',   // Household Problems
   'tec-a2-01.js',   // Apps, Accounts and Passwords
   'hea-a2-01.js',   // At the Doctor's: Describing Symptoms
+  'sho-a2-01.js',   // Returns, Exchanges and Refunds
+  'sho-a2-02.js',   // Online Shopping and Delivery
+  'trv-a2-05.js',   // Travel Problems: Delays and Lost Luggage
+  'tec-a2-02.js',   // Messaging, Emojis and Netiquette
+  'fun-a2-04.js',   // Agreeing and Disagreeing Softly      ⭐ FUN
 
   /* ---------- B1 ---------- */
   'ptx-b1-01.js',   // Present Perfect vs Past Simple        ⭐ PTX
