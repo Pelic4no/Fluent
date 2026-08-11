@@ -12,7 +12,7 @@
       nenhuma linha aqui toca. Trocar de versão limpa caches antigos e
       só isso.
 */
-const VERSION = 'fdf936a6f033';
+const VERSION = '475693c642f2';
 const CACHE = 'fluent-' + VERSION;
 const ASSETS = [
   "assets/css/app.css",
@@ -38,6 +38,7 @@ const ASSETS = [
   "content/day-a1-01.js",
   "content/day-a1-02.js",
   "content/day-a1-03.js",
+  "content/day-a1-04.js",
   "content/day-a1-05.js",
   "content/day-b1-03.js",
   "content/day-b1-04.js",
@@ -45,9 +46,11 @@ const ASSETS = [
   "content/emo-a2-01.js",
   "content/foo-a1-01.js",
   "content/foo-a1-02.js",
+  "content/foo-a1-03.js",
   "content/foo-a2-01.js",
   "content/foo-a2-04.js",
   "content/fun-a1-01.js",
+  "content/fun-a1-02.js",
   "content/fun-a1-03.js",
   "content/fun-a2-03.js",
   "content/fun-a2-04.js",
@@ -56,9 +59,12 @@ const ASSETS = [
   "content/hea-a1-01.js",
   "content/hea-a2-01.js",
   "content/hom-a2-01.js",
+  "content/nat-a1-02.js",
+  "content/pro-a1-02.js",
   "content/pro-a1-03.js",
   "content/pro-b1-03.js",
   "content/ptx-a1-01.js",
+  "content/ptx-a1-02.js",
   "content/ptx-b1-01.js",
   "content/rel-a1-01.js",
   "content/rel-a2-01.js",

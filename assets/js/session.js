@@ -728,23 +728,44 @@
         el('span', { class: 'small muted', text: (i + 1) + ' de ' + sb.length })
       ]));
       stage.append(el('div', { class: 'ex-prompt', text: q.situation_pt || q.prompt_pt }));
+
+      /* A dica fica FECHADA. Mostrar o chunk de graça transforma a
+         construção de frase numa cópia: o aluno lê a resposta e a
+         transcreve, sem nenhuma recuperação da memória — que é
+         justamente o que esta seção existe para treinar. Quem abrir
+         a dica ainda aprende; quem não precisar dela aprende mais. */
+      let hintOpen = false;
       if (q.must_use) {
         const it = Content.lex(q.must_use);
-        if (it) stage.append(el('div', { class: 'row', style: { marginBottom: '10px' } },
-          [el('span', { class: 'pill', text: 'use: ' + it.form }), Exercises.audioBtn(it.form)]));
+        if (it) {
+          const hintBox = el('div', { class: 'row', style: { marginBottom: '10px' } });
+          const hintBtn = el('button', {
+            class: 'btn sm', text: '💡 Ver dica', title: 'Mostra o chunk que esta frase deve usar',
+            onclick: () => {
+              hintOpen = true;
+              U.clear(hintBox).append(
+                el('span', { class: 'pill', text: 'use: ' + it.form }),
+                Exercises.audioBtn(it.form),
+                el('span', { class: 'small muted', text: it.meaning_pt || '' })
+              );
+            }
+          });
+          hintBox.append(hintBtn);
+          stage.append(hintBox);
+        }
       }
       const inp = el('textarea', { class: 'txt-inp', placeholder: 'escreva em inglês…' });
       stage.append(inp); setTimeout(() => inp.focus(), 60);
       stage.append(el('div', { class: 'row', style: { marginTop: '12px' } }, [
         el('button', {
           class: 'btn primary', text: 'Comparar', onclick: () => {
-            const txt = normalize(inp.value);
+            const txt = inp.value;
             const need = q.must_use ? Content.lex(q.must_use) : null;
-            const core = need ? normalize(need.form.replace(/\[.*?\]/g, '').replace(/\.\.\./g, '').trim()) : '';
-            const used = !need || (core && txt.includes(core));
+            const used = !need || U.chunkUsed(txt, need);
             if (used && need) { Store.markModality(need.id, 'produced', S.moduleId); }
-            Store.recordAttempt({ lexId: q.must_use, ok: !!used && txt.length > 3, mech: 'sentence_builder', retrieval: 'R3' });
-            award(used ? 8 : 3, 'construção de frases');
+            Store.recordAttempt({ lexId: q.must_use, ok: !!used && U.wordCount(txt) > 1, mech: 'sentence_builder', retrieval: 'R3' });
+            // quem resolveu sem abrir a dica recuperou de verdade — vale mais
+            award(used ? (hintOpen ? 8 : 11) : 3, 'construção de frases');
             stage.append(Exercises.fbBox(used ? 'ok' : 'bad',
               used ? '✅ Você usou o chunk-alvo.' : '⚠️ Faltou usar <b>' + esc(need.form) + '</b> — tente encaixá-lo.'));
             stage.append(el('div', { class: 'grid', style: { gap: '8px', marginTop: '10px' } },
@@ -875,15 +896,15 @@
     function evaluate() {
       const txt = inp.value;
       const n = U.wordCount(txt);
-      const norm = normalize(txt);
+      const norm = U.normalizeLoose(txt);
       const req = (p.required_items || []).map(id => Content.lex(id)).filter(Boolean);
-      const used = req.filter(it => norm.includes(normalize(it.form.replace(/\[.*?\]/g, '').replace(/\.\.\./g, '').trim())));
+      const used = req.filter(it => U.chunkUsed(txt, it));
       const missing = req.filter(it => !used.includes(it));
 
       // rubrica de 4 dimensões (Doc 1 §4.3)
       const task = n >= p.min_length * 0.7 ? (n >= p.min_length ? 5 : 3) : 1;
       const lexical = req.length ? Math.round(used.length / req.length * 5) : 3;
-      const traps = (S.c.l1 || []).filter(x => norm.includes(normalize(x.wrong)));
+      const traps = (S.c.l1 || []).filter(x => norm.includes(U.normalizeLoose(x.wrong)));
       const accuracy = Math.max(1, 5 - traps.length * 2);
       const fluency = n >= p.min_length ? 4 : 3;
       const total = (task + lexical + accuracy + fluency) / 20;

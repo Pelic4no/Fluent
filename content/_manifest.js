@@ -27,6 +27,12 @@ window.CONTENT_FILES = [
   'pro-a1-03.js',   // No Extra Vowels: stop, speak, desk    ⭐ PRO
   'day-a1-05.js',   // Days, Weeks and Making Plans
   'trv-a1-04.js',   // Asking for Directions
+  'fun-a1-02.js',   // Please, Thanks, Sorry: Politeness Basics ⭐ FUN
+  'ptx-a1-02.js',   // The Missing Subject: Is very good       ⭐ PTX
+  'pro-a1-02.js',   // /θ/ and /ð/: think, this                ⭐ PRO
+  'day-a1-04.js',   // My Family
+  'foo-a1-03.js',   // Likes and Dislikes: Food
+  'nat-a1-02.js',   // Weather and Seasons
 
   /* ---------- A2 ---------- */
   'fun-a2-03.js',   // Making Requests and Complaints Politely ⭐ FUN

@@ -104,6 +104,42 @@
       .replace(/\s+/g, ' ')
       .trim();
   }
+  /* ---------- Normalização tolerante ----------
+     normalize() é conservadora de propósito: serve para comparar duas
+     formas que deveriam ser iguais. Para conferir se o aluno USOU um
+     chunk dentro de uma frase livre ela é rígida demais — reprova
+     "check in" contra "check-in", "I'm" contra "I am", e sobretudo
+     deixa passar o "+" e os slots dos padrões, fazendo com que
+     "How about + [HORA]" só casasse com quem digitasse o "+".
+
+     normalizeLoose() apaga toda essa diferença que não é linguagem:
+     hífens, "+", reticências, apóstrofos e contrações. */
+
+  const CONTRACTIONS = {
+    im: 'i am', ive: 'i have', ill: 'i will', id: 'i would',
+    youre: 'you are', youve: 'you have', youll: 'you will',
+    hes: 'he is', shes: 'she is', its: 'it is', thats: 'that is',
+    whats: 'what is', wheres: 'where is', hows: 'how is', theres: 'there is',
+    were: 'we are', theyre: 'they are', theyve: 'they have',
+    dont: 'do not', doesnt: 'does not', didnt: 'did not',
+    isnt: 'is not', arent: 'are not', wasnt: 'was not', werent: 'were not',
+    cant: 'can not', cannot: 'can not', wont: 'will not', wouldnt: 'would not',
+    couldnt: 'could not', shouldnt: 'should not', havent: 'have not',
+    hasnt: 'has not', lets: 'let us'
+  };
+
+  function normalizeLoose(s) {
+    let t = normalize(String(s || '')
+      .replace(/[-–—_/]/g, ' ')          // check-in = check in; a/b vira a b
+      .replace(/\[[^\]]*\]/g, ' ')       // slots dos padrões: [HORA], [COMIDA]
+      .replace(/[…]|\.\.\./g, ' ')       // reticências dos chunks abertos
+      .replace(/\s*\+\s*/g, ' '));       // o "+" de "How about + [HORA]"
+    t = t.replace(/[^\p{L}\p{N}' ]/gu, ' ').replace(/'/g, '');
+    // expande contrações para os dois lados da comparação convergirem
+    t = t.split(/\s+/).map(w => CONTRACTIONS[w] || w).join(' ');
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
   /* distância de Levenshtein — tolera erro de digitação leve */
   function lev(a, b) {
     if (a === b) return 0;
@@ -120,18 +156,89 @@
     }
     return prev[n];
   }
+  /* Uma resposta escrita com "/" oferece alternativas: "cash / card"
+     aceita qualquer um dos ramos, e também a frase inteira. */
+  function expandAlternatives(s) {
+    const out = [String(s)];
+    if (String(s).includes('/')) String(s).split('/').forEach(p => { if (p.trim()) out.push(p.trim()); });
+    return out;
+  }
+
   /* answerMatch: 'exact' | 'close' | 'no' */
   function answerMatch(given, expected, alts) {
-    const g = normalize(given);
-    if (!g) return 'no';
-    const cands = [expected].concat(alts || []).filter(Boolean).map(normalize);
+    const raw = String(given || '').trim();
+    if (!raw) return 'no';
+    const variants = [expected].concat(alts || []).filter(Boolean)
+      .reduce((a, e) => a.concat(expandAlternatives(e)), []);
+
+    // 1ª passada: comparação estrita
+    const g = normalize(raw);
+    const cands = variants.map(normalize);
     if (cands.includes(g)) return 'exact';
-    for (const c of cands) {
-      const d = lev(g, c);
+
+    // 2ª passada: ignorando hífen, barra, apóstrofo e contração
+    const gl = normalizeLoose(raw);
+    const loose = variants.map(normalizeLoose);
+    if (loose.includes(gl)) return 'exact';
+
+    for (const c of loose) {
+      if (!c) continue;
+      const d = lev(gl, c);
       const tol = c.length <= 4 ? 0 : c.length <= 8 ? 1 : c.length <= 16 ? 2 : 3;
       if (d <= tol) return 'close';
     }
     return 'no';
+  }
+
+  /* ---------- "O aluno usou este chunk?" ----------
+     Diferente de answerMatch: aqui a frase é livre e o chunk é só uma
+     parte dela. Antes isto era um includes() cru sobre item.form, que
+     reprovava três coisas legítimas: padrões com slot ("How about +
+     [HORA]" nunca casava), grafias alternativas já declaradas em
+     `accept`, e qualquer palavra inserida no meio do chunk. */
+
+  function coreForms(item) {
+    if (!item) return [];
+    const raw = [item.form, item.cloze, item.pattern].concat(item.accept || []);
+    const out = [];
+    raw.filter(Boolean).forEach(s => expandAlternatives(s).forEach(part => {
+      const n = normalizeLoose(part);
+      if (n) out.push(n);
+    }));
+    return [...new Set(out)];
+  }
+
+  /* Duas palavras contam como a mesma se uma é prefixo da outra
+     (look/looks/looking) ou se diferem por um erro de digitação. */
+  function tokenMatch(a, b) {
+    if (a === b) return true;
+    if (a.length < 4 || b.length < 4) return false;
+    if (a.startsWith(b) || b.startsWith(a)) return true;
+    return lev(a, b) <= (Math.min(a.length, b.length) <= 6 ? 1 : 2);
+  }
+
+  /* Os tokens do núcleo aparecem na ordem dentro da frase do aluno,
+     tolerando algumas palavras intercaladas ("I have a bad headache"). */
+  function looseContains(text, core) {
+    if (!core || !text) return false;
+    if (text.includes(core)) return true;
+    const T = text.split(' '), C = core.split(' ');
+    if (C.length > T.length) return false;
+    let at = 0, gaps = 0;
+    for (let ci = 0; ci < C.length; ci++) {
+      let found = -1;
+      for (let k = at; k < T.length; k++) if (tokenMatch(T[k], C[ci])) { found = k; break; }
+      if (found < 0) return false;
+      if (ci > 0) gaps += found - at;
+      at = found + 1;
+    }
+    return gaps <= Math.max(2, Math.ceil(C.length / 2));
+  }
+
+  function chunkUsed(text, item) {
+    const t = normalizeLoose(text);
+    if (!t) return false;
+    return coreForms(item).some(c => looseContains(t, c));
   }
   const words = s => String(s || '').trim().split(/\s+/).filter(Boolean);
   const wordCount = s => words(s).length;
@@ -224,7 +331,8 @@
     el, $, $$, clear, esc,
     shuffle, pick, sample, clamp, seededRandom, seededShuffle,
     DAY_MS, today, dayKey, fromDayKey, daysBetween, addDays, fmtDate, fmtInterval, fmtMin,
-    normalize, lev, answerMatch, words, wordCount, titleCase, bareWord,
+    normalize, normalizeLoose, lev, answerMatch, words, wordCount, titleCase, bareWord,
+    coreForms, chunkUsed, looseContains,
     pct, fmtNum, debounce, sleep, respell
   };
 })(window);
