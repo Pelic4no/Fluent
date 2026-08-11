@@ -68,16 +68,89 @@
     return S;
   }
   function migrate(d) {
-    const base = blank();
-    // merge raso e profundo nos objetos conhecidos
-    const out = Object.assign(base, d);
-    out.profile = Object.assign(base.profile, d.profile || {});
-    out.streak = Object.assign(base.streak, d.streak || {});
-    out.stats = Object.assign(base.stats, d.stats || {});
-    out.xp = Object.assign(base.xp, d.xp || {});
+    const out = Object.assign(blank(), isObj(d) ? d : {});
     out.schema = SCHEMA;
-    return out;
+    return sanitize(out);
   }
+
+  /* ---------- Saneamento do estado ----------
+     O que está no localStorage nem sempre é o que o código de hoje espera:
+     pode ter sido gravado por uma versão anterior (sem os campos que
+     nasceram depois), importado de um backup parcial, ou truncado por uma
+     aba fechada no meio de uma escrita. Como as telas indexam o estado
+     direto — S.xp.byDay[hoje], S.missions.list.map(...) — uma única chave
+     faltando derruba a tela inteira. sanitize() reconstrói as invariantes
+     antes de qualquer tela rodar, e nunca descarta progresso: só preenche
+     o que falta e corrige o que está com o tipo errado. */
+
+  const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+  /* Merge profundo com os padrões. Object.assign sozinho não serve: ele
+     substitui o objeto inteiro, então um profile antigo sem srsDailyCap
+     continuaria sem srsDailyCap. */
+  function fillDefaults(target, defaults) {
+    for (const k in defaults) {
+      const d = defaults[k];
+      if (Array.isArray(d)) { if (!Array.isArray(target[k])) target[k] = d; }
+      else if (isObj(d)) { if (!isObj(target[k])) target[k] = d; else fillDefaults(target[k], d); }
+      else if (target[k] === undefined || target[k] === null) target[k] = d;
+    }
+    return target;
+  }
+
+  function sanitize(s) {
+    if (!isObj(s)) s = blank();
+    fillDefaults(s, blank());
+
+    // containers que o resto do código indexa sem checar
+    ['modules', 'items', 'errors', 'mechanics', 'achievements', 'gates'].forEach(k => { if (!isObj(s[k])) s[k] = {}; });
+    ['sessions', 'inputLog', 'log'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
+
+    // XP
+    if (typeof s.xp.total !== 'number' || !isFinite(s.xp.total)) s.xp.total = 0;
+    if (!isObj(s.xp.byDay)) s.xp.byDay = {};
+    for (const day in s.xp.byDay) {
+      const v = Number(s.xp.byDay[day]);
+      if (!isFinite(v)) delete s.xp.byDay[day]; else s.xp.byDay[day] = v;
+    }
+
+    // Streak: lastDay fora do formato AAAA-MM-DD faz daysBetween devolver
+    // NaN, e aí a sequência fica presa em zero para sempre.
+    const st = s.streak;
+    if (st.lastDay != null && !/^\d{4}-\d{2}-\d{2}$/.test(String(st.lastDay))) st.lastDay = null;
+    ['current', 'best', 'freezes'].forEach(k => { if (typeof st[k] !== 'number' || !isFinite(st[k])) st[k] = 0; });
+    if (!Array.isArray(st.freezeUsedOn)) st.freezeUsedOn = [];
+
+    // Perfil: os dois tetos entram em Math.min e viram NaN se sumirem
+    if (!(s.profile.srsDailyCap > 0)) s.profile.srsDailyCap = 40;
+    if (!(s.profile.dailyTargetMin > 0)) s.profile.dailyTargetMin = 20;
+
+    // Missões: um id sorteado por uma versão anterior não existe mais em
+    // missionDefs(), e o .get() dele derruba a home.
+    if (!isObj(s.missions)) s.missions = { day: null, list: [] };
+    if (!Array.isArray(s.missions.list)) s.missions.list = [];
+    const known = missionDefs().map(m => m.id);
+    s.missions.list = s.missions.list.filter(m => isObj(m) && known.includes(m.id));
+    if (!s.missions.list.length) s.missions.day = null;   // força um sorteio novo
+
+    for (const k in s.stats) if (typeof s.stats[k] !== 'number' || !isFinite(s.stats[k])) s.stats[k] = 0;
+
+    // Itens lexicais: maestria e modalidades são lidas em laço em várias telas
+    for (const k in s.items) {
+      const it = s.items[k];
+      if (!isObj(it)) { delete s.items[k]; continue; }
+      if (!Array.isArray(it.modalities)) it.modalities = [];
+      if (!Array.isArray(it.history)) it.history = [];
+      if (!Array.isArray(it.errors)) it.errors = [];
+      if (!it.mastery) it.mastery = 'encountered';
+    }
+    for (const k in s.modules) if (!isObj(s.modules[k])) delete s.modules[k];
+
+    return s;
+  }
+
+  /* Reparo sob demanda, usado pela tela de erro */
+  function repair() { S = sanitize(S); return S; }
 
   let saveTimer = null;
   function save(immediate) {
@@ -256,23 +329,24 @@
 
   function missions() {
     const k = dayKey();
-    if (S.missions.day !== k) {
-      const all = missionDefs();
-      const chosen = U.seededShuffle(all, k).slice(0, 3);
+    const defs = missionDefs();
+    if (!isObj(S.missions) || !Array.isArray(S.missions.list)) S.missions = { day: null, list: [] };
+    if (S.missions.day !== k || !S.missions.list.length) {
+      const chosen = U.seededShuffle(defs, k).slice(0, 3);
       S.missions = { day: k, list: chosen.map(m => ({ id: m.id, claimed: false })) };
       save();
     }
-    const defs = missionDefs();
     return S.missions.list.map(m => {
       const d = defs.find(x => x.id === m.id);
+      if (!d) return null;                       // missão de uma versão anterior: ignora
       const cur = d.get(), tgt = d.target();
       return { ...d, cur, target: tgt, done: cur >= tgt, claimed: m.claimed };
-    });
+    }).filter(Boolean);
   }
   function claimMission(id) {
     const m = S.missions.list.find(x => x.id === id);
     const info = missions().find(x => x.id === id);
-    if (!m || m.claimed || !info.done) return false;
+    if (!m || !info || m.claimed || !info.done) return false;
     m.claimed = true;
     addXP(info.xp, 'missão: ' + info.title);
     save();
@@ -354,7 +428,7 @@
 
   global.Store = {
     get S() { return S; },
-    load, save, reset, exportJSON, importJSON,
+    load, save, reset, exportJSON, importJSON, repair,
     get memoryOnly() { return memoryOnly; },
     addXP, XP_BY_R, learnerLevel, levelProgress, xpForLevel,
     touchStreak, streakAlive,

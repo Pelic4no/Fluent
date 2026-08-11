@@ -30,8 +30,8 @@ A plataforma sempre tenta usar uma voz americana e uma britânica, porque o Docu
 
 ### Estrutura
 - **386 módulos catalogados** em 30 categorias, exatamente como no Documento 3, com nível, trilha (central/eletiva) e pré-requisito.
-- **44 módulos escritos por extenso e jogáveis**, cobrindo Pre-A1 → C1 (lista no fim deste arquivo).
-- **438 itens lexicais** e mais de 120 registros de interferência PT→EN no repositório.
+- **50 módulos escritos por extenso e jogáveis**, cobrindo Pre-A1 → C1 (lista no fim deste arquivo).
+- **498 itens lexicais** e mais de 145 registros de interferência PT→EN no repositório.
 
 ### As 14 seções de cada módulo (Documento 4)
 Cabeçalho e objetivos · Ativação · Listening principal · Texto principal · Compreensão · Noticing de chunks · Pronúncia · Gramática contextualizada · Armadilha PT→EN · Jogos · Construção de frases · Shadowing · Tarefa de produção · Fechamento e envio ao SRS.
@@ -75,7 +75,7 @@ Sendo direto sobre os limites:
 
 | Item | Situação |
 |---|---|
-| **Os outros 342 módulos** | Estão catalogados e visíveis no mapa, marcados como "em breve". O conteúdo precisa ser escrito um a um. |
+| **Os outros 336 módulos** | Estão catalogados e visíveis no mapa, marcados como "em breve". O conteúdo precisa ser escrito um a um. |
 | **Roleplay com IA (Doc 5 §C7)** | Exigiria uma chave de API e conexão. Fora do escopo "roda local sem depender de nada". |
 | **Avaliação automática de pronúncia por fonema** | O reconhecimento de fala do navegador devolve texto, não fonemas. A pronúncia é trabalhada por percepção (pares mínimos), shadowing e autogravação. |
 | **Áudio humano autêntico** | Usa TTS neural do sistema. O Documento 4 §7 recomenda TTS para A1–A2 e áudio humano a partir do B1 — a segunda metade fica pendente. |
@@ -133,6 +133,12 @@ Tudo vive no `localStorage` do seu navegador. Nada trafega pela rede.
 | A2 | TRV-A2-05 | Travel Problems: Delays, Lost Luggage | Viagens |
 | A2 | TEC-A2-02 | Messaging, Emojis and Netiquette | Tecnologia |
 | A2 | FUN-A2-04 | Agreeing and Disagreeing Softly | ⭐ Funções |
+| A1 | FUN-A1-02 | Please, Thanks, Sorry: Politeness Basics | ⭐ Funções |
+| A1 | PTX-A1-02 | The Missing Subject: *Is very good* | ⭐ Interferência PT→EN |
+| A1 | PRO-A1-02 | /θ/ and /ð/: *think, this* | ⭐ Pronúncia |
+| A1 | DAY-A1-04 | My Family | Cotidiano |
+| A1 | FOO-A1-03 | Likes and Dislikes: Food | Comida |
+| A1 | NAT-A1-02 | Weather and Seasons | Natureza e clima |
 | B1 | WRK-B1-02 | Job Interviews: Answering Common Questions | Trabalho |
 | B1 | PTX-B1-01 | Present Perfect vs Past Simple | ⭐ Interferência PT→EN |
 | B1 | WRK-B1-01 | Writing Professional Emails | Trabalho |

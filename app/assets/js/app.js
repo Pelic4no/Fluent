@@ -18,7 +18,7 @@
     $$('.nav-item, .bn-item').forEach(b => b.classList.toggle('active', b.dataset.nav === view));
     closeMenu();
     const fn = Views[view] || Views.home;
-    try { fn(main(), arg); } catch (e) { console.error(e); main().innerHTML = '<div class="card">Erro ao abrir esta tela. Veja o console (F12).</div>'; }
+    try { fn(main(), arg); } catch (e) { console.error(e); showCrash(e, view); }
     refreshChrome();
     window.scrollTo({ top: 0 });
     try { location.hash = '#' + view; } catch (e) { }
@@ -32,6 +32,41 @@
     Session.start(id, main(), () => go('map'));
     refreshChrome();
     try { location.hash = '#m/' + id; } catch (e) { }
+  }
+
+  /* Tela de erro que diz o que houve. Mandar o aluno "ver o console (F12)"
+     num app que roda offline, sem telemetria, é o mesmo que não dizer nada:
+     ninguém volta com o stack trace. Quase todo erro aqui é estado antigo
+     salvo pelo navegador, e o reparo do store resolve sem perder progresso. */
+  function showCrash(err, view) {
+    const detail = 'Tela: ' + view + '\n' + ((err && err.stack) || String(err));
+    U.clear(main()).append(el('div', { class: 'card' }, [
+      el('h2', { text: 'Esta tela não conseguiu abrir' }),
+      el('div', {
+        class: 'small muted', style: { margin: '0 0 12px' },
+        text: 'O resto da plataforma continua funcionando e seu progresso está salvo. Na maioria das vezes é dado antigo guardado pelo navegador — o botão abaixo conserta sem apagar nada.'
+      }),
+      el('pre', {
+        style: {
+          whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontSize: '12px',
+          background: 'var(--surf3)', padding: '10px', borderRadius: '8px', overflowX: 'auto'
+        }, text: detail
+      }),
+      el('div', { class: 'row wrap', style: { marginTop: '14px' } }, [
+        el('button', {
+          class: 'btn primary', text: 'Reparar meus dados',
+          onclick: () => { Store.repair(); Store.save(true); location.reload(); }
+        }),
+        el('button', {
+          class: 'btn', text: 'Copiar detalhes',
+          onclick: () => {
+            if (navigator.clipboard) navigator.clipboard.writeText(detail).then(() => UI.toast('Detalhes copiados'));
+          }
+        }),
+        el('button', { class: 'btn', text: 'Exportar backup', onclick: () => UI.download('fluent-backup.json', Store.exportJSON()) }),
+        el('button', { class: 'btn', text: 'Ir para o mapa', onclick: () => go('map') })
+      ])
+    ]));
   }
 
   function refreshChrome() {
