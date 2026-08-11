@@ -33,6 +33,16 @@ window.CONTENT_FILES = [
   'day-a1-04.js',   // My Family
   'foo-a1-03.js',   // Likes and Dislikes: Food
   'nat-a1-02.js',   // Weather and Seasons
+  'pro-a1-01.js',   // The Sounds English Has and Portuguese Doesn't ⭐ PRO
+  'pro-a1-04.js',   // Word Stress: Where the Beat Falls           ⭐ PRO
+  'ptx-a1-03.js',   // False Friends Level 1                       ⭐ PTX
+  'day-a1-06.js',   // Talking About Your Weekend
+  'hom-a1-01.js',   // Rooms and Furniture
+  'hom-a1-02.js',   // Where I Live: City, Street, Neighborhood
+  'tra-a1-01.js',   // Public Transport Basics
+  'trv-a1-02.js',   // On the Plane
+  'rel-a1-02.js',   // Friends and People in My Life
+  'tec-a1-01.js',   // Devices and Basic Actions
 
   /* ---------- A2 ---------- */
   'fun-a2-03.js',   // Making Requests and Complaints Politely ⭐ FUN
