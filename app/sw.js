@@ -12,7 +12,7 @@
       nenhuma linha aqui toca. Trocar de versão limpa caches antigos e
       só isso.
 */
-const VERSION = '475693c642f2';
+const VERSION = '7f07c5aca297';
 const CACHE = 'fluent-' + VERSION;
 const ASSETS = [
   "assets/css/app.css",
@@ -40,6 +40,7 @@ const ASSETS = [
   "content/day-a1-03.js",
   "content/day-a1-04.js",
   "content/day-a1-05.js",
+  "content/day-a1-06.js",
   "content/day-b1-03.js",
   "content/day-b1-04.js",
   "content/day-p0-01.js",
@@ -58,15 +59,21 @@ const ASSETS = [
   "content/fun-c1-01.js",
   "content/hea-a1-01.js",
   "content/hea-a2-01.js",
+  "content/hom-a1-01.js",
+  "content/hom-a1-02.js",
   "content/hom-a2-01.js",
   "content/nat-a1-02.js",
+  "content/pro-a1-01.js",
   "content/pro-a1-02.js",
   "content/pro-a1-03.js",
+  "content/pro-a1-04.js",
   "content/pro-b1-03.js",
   "content/ptx-a1-01.js",
   "content/ptx-a1-02.js",
+  "content/ptx-a1-03.js",
   "content/ptx-b1-01.js",
   "content/rel-a1-01.js",
+  "content/rel-a1-02.js",
   "content/rel-a2-01.js",
   "content/rel-a2-02.js",
   "content/rel-a2-03.js",
@@ -74,10 +81,13 @@ const ASSETS = [
   "content/sho-a1-01.js",
   "content/sho-a2-01.js",
   "content/sho-a2-02.js",
+  "content/tec-a1-01.js",
   "content/tec-a2-01.js",
   "content/tec-a2-02.js",
+  "content/tra-a1-01.js",
   "content/tra-a1-02.js",
   "content/trv-a1-01.js",
+  "content/trv-a1-02.js",
   "content/trv-a1-03.js",
   "content/trv-a1-04.js",
   "content/trv-a2-05.js",
