@@ -7,6 +7,25 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+
+/* Endereços da máquina na rede local, para estudar pelo celular.
+   Só interessa IPv4 de interface física: loopback o celular não
+   alcança, e 169.254.x.x é endereço de "não consegui DHCP". */
+function lanAddresses() {
+  const out = [];
+  const ifaces = os.networkInterfaces();
+  for (const name of Object.keys(ifaces)) {
+    for (const a of ifaces[name] || []) {
+      if (a.family !== 'IPv4' && a.family !== 4) continue;
+      if (a.internal) continue;
+      if (a.address.startsWith('169.254.')) continue;
+      out.push({ name, address: a.address });
+    }
+  }
+  // Wi-Fi primeiro: é por onde o celular quase sempre chega
+  return out.sort((x, y) => (/wi-?fi|wlan/i.test(y.name) ? 1 : 0) - (/wi-?fi|wlan/i.test(x.name) ? 1 : 0));
+}
 
 const ROOT = path.join(__dirname, 'app');
 const PROGRESS = path.join(__dirname, 'progress.json');
@@ -97,9 +116,27 @@ http.createServer((req, res) => {
       res.end(data);
     });
   });
-}).listen(PORT, () => {
+/* 0.0.0.0 e não 127.0.0.1: sem isso o celular nunca alcança o servidor,
+   por mais certo que esteja o IP digitado nele. */
+}).listen(PORT, '0.0.0.0', () => {
+  const lan = lanAddresses();
   console.log('');
-  console.log('  Fluent rodando em http://localhost:' + PORT);
+  console.log('  Fluent rodando.');
+  console.log('');
+  console.log('  Neste computador:  http://localhost:' + PORT);
+  if (lan.length) {
+    console.log('');
+    console.log('  No celular (mesma rede Wi-Fi):');
+    lan.forEach(i => console.log('     http://' + i.address + ':' + PORT + '      (' + i.name + ')'));
+    console.log('');
+    console.log('  Se o celular não abrir, é o Firewall do Windows. Abra o');
+    console.log('  PowerShell como administrador e rode uma vez:');
+    console.log('');
+    console.log('     New-NetFirewallRule -DisplayName "Fluent ' + PORT + '" -Direction Inbound -Protocol TCP -LocalPort ' + PORT + ' -Action Allow');
+  } else {
+    console.log('  (Nenhuma rede local detectada — só dá para usar neste computador.)');
+  }
+  console.log('');
   console.log('  Progresso salvo em: ' + PROGRESS);
   console.log('  Seu progresso NÃO se perde quando o app é atualizado.');
   console.log('');

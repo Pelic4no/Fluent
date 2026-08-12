@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "fluent",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8123", "--directory", "app"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["servidor.js"],
       "port": 8123
     }
   ]

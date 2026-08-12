@@ -23,7 +23,9 @@
     return (it.examples && it.examples[0]) ? it.examples[0] : null;
   }
   function exampleWith(it) {
-    const exs = (it.examples || []).filter(e => normalize(e.en).includes(normalize(it.form)));
+    // U.chunkUsed ignora slot, "+", hífen e contração — sem isso, todo item
+    // com padrão ("How about + [HORA]?") caía no exemplo genérico.
+    const exs = (it.examples || []).filter(e => e && e.en && U.chunkUsed(e.en, it));
     return exs.length ? pick(exs) : (it.examples && it.examples[0]) || null;
   }
   /* Cria uma frase com lacuna no lugar do chunk */
@@ -45,6 +47,13 @@
     const lem = it.form.match(/^(be|get|have|take|make|do)\s+(.+)$/i);
     if (lem && lem[2].split(/\s+/).length >= 2) push(lem[2]);
     push(it.canonical_form);
+    // O "+" dos padrões é notação nossa, não faz parte da língua: sem
+    // removê-lo, "How about + [HORA]?" não casa com nenhum exemplo real.
+    out.slice().forEach(v => {
+      const clean = v.replace(/\s*\+\s*/g, ' ').replace(/\s+/g, ' ').trim().replace(/[?,.]+$/, '');
+      if (clean && clean.split(/\s+/).length >= 2) push(clean);
+    });
+    (it.accept || []).forEach(push);
     return out;
   }
 
@@ -864,9 +873,20 @@
     render(root, p, api) {
       runSequence(root, p.questions, api, (r, q, next, a) => {
         r.append(el('div', { class: 'note info', html: '<b>Situação:</b> ' + esc(q.situation_pt) }));
+        // dica fechada: ver o chunk antes de tentar transforma recuperação em cópia
         if (q.must_use) {
           const it = Content.lex(q.must_use);
-          if (it) r.append(el('div', { class: 'row', style: { marginTop: '10px' } }, [el('span', { class: 'pill', text: 'use: ' + it.form }), audioBtn(it.form)]));
+          if (it) {
+            const hintBox = el('div', { class: 'row', style: { marginTop: '10px' } });
+            hintBox.append(el('button', {
+              class: 'btn sm', text: '💡 Ver dica',
+              onclick: () => U.clear(hintBox).append(
+                el('span', { class: 'pill', text: 'use: ' + it.form }), audioBtn(it.form),
+                el('span', { class: 'small muted', text: it.meaning_pt || '' })
+              )
+            }));
+            r.append(hintBox);
+          }
         }
         const inp = el('textarea', { class: 'txt-inp', style: { marginTop: '12px' }, placeholder: 'o que você diria em inglês?' });
         r.append(inp); setTimeout(() => inp.focus(), 60);
@@ -874,10 +894,10 @@
         const btn = el('button', { class: 'btn primary', text: 'Comparar com os modelos' });
         acts.append(btn); r.append(acts);
         btn.addEventListener('click', () => {
-          const txt = normalize(inp.value);
+          const txt = inp.value;
           const need = q.must_use ? Content.lex(q.must_use) : null;
-          const used = need ? txt.includes(normalize(need.form.replace(/\[.*?\]/g, '').trim())) : true;
-          const ok = txt.length > 4 && used;
+          const used = need ? U.chunkUsed(txt, need) : true;
+          const ok = U.wordCount(txt) > 1 && used;
           a.attempt({ lexId: q.must_use, ok, mech: 'idea_translation', retrieval: 'R3' });
           if (need && !used) r.append(fbBox('bad', '❌ Faltou usar <b>' + esc(need.form) + '</b>.'));
           else r.append(fbBox('ok', '✅ Compare com as respostas-modelo abaixo. Igual não precisa ser — natural, sim.'));
@@ -958,8 +978,8 @@
       const btn = el('button', { class: 'btn primary', text: 'Comparar com o original' });
       acts.append(btn); root.append(acts);
       btn.addEventListener('click', () => {
-        const given = normalize(inp.value);
-        const hits = p.keys.filter(k => given.includes(normalize(k)));
+        const given = U.normalizeLoose(inp.value);
+        const hits = p.keys.filter(k => U.looseContains(given, U.normalizeLoose(k)));
         const ok = U.wordCount(inp.value) >= 15;
         api.attempt({ ok, mech: 'dictogloss', retrieval: 'R3' });
         root.append(fbBox(ok ? 'ok' : 'bad',
@@ -1017,7 +1037,8 @@
         inp.addEventListener('keydown', e => {
           if (e.key !== 'Enter') return;
           tot++;
-          const ok = answerMatch(inp.value, it.form, it.accept) !== 'no';
+          // aceita também a forma sem o slot: "How about + [HORA]" → "how about"
+          const ok = answerMatch(inp.value, it.form, (it.accept || []).concat(U.coreForms(it))) !== 'no';
           if (ok) score++;
           api.attempt({ lexId: it.id, ok, mech: 'speed_round', retrieval: 'R4' });
           clock.lastChild.textContent = score + ' pts';
