@@ -9,7 +9,7 @@
 Roda no computador e no celular. Funciona offline. Não tem login, não tem servidor,
 não tem anúncio, e nenhum dado seu sai da sua máquina.
 
-[Baixar para Windows](../../releases/latest) · [Instalar no Android](#no-android) · [Como funciona](#a-metodologia-em-um-minuto)
+[Usar agora (navegador)](https://pelic4no.github.io/Fluent/) · [Baixar para Windows](../../releases/latest) · [Instalar no Android](#no-android) · [Como funciona](#a-metodologia-em-um-minuto)
 
 </div>
 
@@ -49,20 +49,44 @@ local e abre o navegador sozinho. Feche a janela preta para encerrar.
 > → *Executar assim mesmo*. O código-fonte está em [`tools/Fluent.cs`](tools/Fluent.cs)
 > se você quiser conferir ou compilar por conta própria.
 
-### No Android
+### No Android (ou iPhone)
 
-O Fluent é um **PWA**, então instala direto pelo navegador, sem loja de aplicativos:
+O Fluent é um **PWA**, então instala direto pelo navegador, sem loja de aplicativos.
+O jeito mais simples é usar a versão já publicada:
 
-1. Abra o app no Chrome do celular
-2. Menu **⋮** → **Adicionar à tela inicial** (ou *Instalar aplicativo*)
-3. Pronto — ícone na tela inicial, abre em tela cheia e **funciona sem internet**
+1. Abra **[pelic4no.github.io/Fluent](https://pelic4no.github.io/Fluent/)** no Chrome
+   do celular
+2. Toque no menu **⋮** (três pontinhos, canto superior direito) e procure uma opção
+   parecida com **"Instalar aplicativo"**, **"Adicionar à tela inicial"** ou
+   **"Install and create shortcut"** — o nome muda um pouco conforme a versão do
+   Chrome e o fabricante do aparelho, mas o ícone é sempre parecido com um monitor
+   com uma seta para baixo
+3. Confirme na janela que aparecer
 
-Para servir o app ao celular você tem duas opções:
+Pronto — ícone na tela inicial, abre em tela cheia e **funciona sem internet** depois
+da primeira abertura.
 
-- **Mesma rede Wi-Fi:** rode o `Fluent.exe` no computador e, no celular, acesse
-  `http://IP-DO-PC:8123` (descubra o IP com `ipconfig`)
-- **Publicar:** qualquer hospedagem estática grátis (GitHub Pages, Netlify, Vercel)
-  serve a pasta `app/` como está
+> **No iPhone (Safari):** toque em **Compartilhar** (o ícone de quadrado com seta
+> para cima) → **Adicionar à Tela de Início**.
+
+**Para atualizar o app depois de uma versão nova:** feche o Fluent completamente
+(na tela de apps recentes do celular, deslize-o para fora — só voltar para a tela
+inicial não conta) e abra de novo com internet ligada. Ele busca a versão nova
+sozinho e assume assim que reabre.
+
+> O progresso salvo na versão do site é **separado** do progresso salvo numa cópia
+> local (localhost ou Fluent.exe) — cada origem guarda o seu. Use
+> *Ajustes → Seus dados → Exportar/Importar backup* para levar de um lado para o
+> outro.
+
+**Se preferir hospedar sua própria cópia** em vez de usar a publicada, duas opções:
+
+- **Mesma rede Wi-Fi:** rode o `Fluent.exe` ou `node servidor.js` no computador e,
+  no celular, acesse `http://IP-DO-PC:8123` (descubra o IP com `ipconfig`)
+- **Publicar a sua:** faça um fork e ative o GitHub Pages apontando para a pasta
+  `app/` (ou qualquer hospedagem estática grátis — Netlify, Vercel). Só não esqueça
+  o arquivo `app/.nojekyll`, sem ele o GitHub Pages ignora `content/_manifest.js`
+  e nenhum módulo carrega.
 
 ### No Linux ou macOS
 
