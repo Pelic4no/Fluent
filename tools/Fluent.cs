@@ -119,17 +119,53 @@ class Fluent
         Console.WriteLine("   Rodando em:  http://localhost:" + PORT);
         Console.WriteLine("   Progresso:   progress.json (ao lado deste programa)");
         Console.WriteLine();
+        Console.WriteLine("   Vai abrir numa janela separada, sem barra de");
+        Console.WriteLine("   enderecos nem abas — como um aplicativo instalado.");
+        Console.WriteLine();
         Console.WriteLine("   Seu progresso e salvo em disco automaticamente e");
         Console.WriteLine("   NAO se perde quando o app e atualizado.");
         Console.WriteLine();
+        Console.WriteLine("   Esta janela preta e o servidor: precisa ficar aberta.");
         Console.WriteLine("   Para encerrar: feche esta janela ou aperte Ctrl+C.");
         Console.WriteLine();
     }
 
+    /* Abre em modo "app": uma janela do Edge/Chrome sem barra de endereco,
+       sem abas e sem os controles normais do navegador — visualmente
+       identica a um programa instalado, embora por baixo continue sendo
+       a mesma engine web. E o mesmo truque que instaladores de PWA usam
+       no Windows. Se nao achar Edge nem Chrome, cai para o navegador
+       padrao numa aba normal — continua funcionando, só sem o efeito. */
     static void OpenBrowser(string url)
     {
+        string browser = FindChromiumBrowser();
+        if (browser != null)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo(browser, "--app=" + url) { UseShellExecute = false });
+                return;
+            }
+            catch { /* cai para o navegador padrao abaixo */ }
+        }
         try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
         catch { Console.WriteLine("   Abra manualmente: " + url); }
+    }
+
+    static string FindChromiumBrowser()
+    {
+        string pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        string pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+        string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string[] candidates = {
+            Path.Combine(pf86, "Microsoft\\Edge\\Application\\msedge.exe"),
+            Path.Combine(pf,   "Microsoft\\Edge\\Application\\msedge.exe"),
+            Path.Combine(pf,   "Google\\Chrome\\Application\\chrome.exe"),
+            Path.Combine(pf86, "Google\\Chrome\\Application\\chrome.exe"),
+            Path.Combine(local,"Google\\Chrome\\Application\\chrome.exe"),
+        };
+        foreach (string c in candidates) if (File.Exists(c)) return c;
+        return null;
     }
 
     /* ---------------- HTTP ---------------- */
