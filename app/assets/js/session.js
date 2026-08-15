@@ -821,7 +821,9 @@
           if (mi < 2) acts.append(el('button', { class: 'btn ok', text: 'Próximo modo →', onclick: () => { mi++; drawMode(); } }));
         }
       }));
-      acts.append(el('button', { class: 'btn ghost sm', text: '🐢 0,7×', onclick: () => Speech.speak(sh.text, { rate: .7, long: true }) }));
+      // sotaque do módulo tem que vir junto: sem accent, um shadowing
+      // britânico era relido em americano justamente na hora de imitar
+      acts.append(Exercises.speedBtn(sh.text, { accent: sh.accent, long: true }));
       if (navigator.mediaDevices && global.MediaRecorder) {
         acts.append(el('button', {
           class: 'btn sm', text: '🎙 Gravar a minha versão', onclick: async ev => {

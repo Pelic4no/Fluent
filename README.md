@@ -28,7 +28,7 @@ O Fluent parte de três decisões diferentes:
   que só quem fala português comete: *I have 25 years*, *I have hunger*, *a jeans*,
   *Do you mind?* respondido ao contrário.
 
-Hoje são **60 módulos escritos** e jogáveis, de Pre-A1 a C1, dentro de um catálogo
+Hoje são **80 módulos escritos** e jogáveis, de Pre-A1 a C1, dentro de um catálogo
 planejado de 386.
 
 ---
@@ -170,7 +170,7 @@ Sendo direto sobre os limites:
 
 | Item | Situação |
 |---|---|
-| **Os outros 326 módulos** | Catalogados e visíveis no mapa como "em breve". Precisam ser escritos um a um. |
+| **Os outros 306 módulos** | Catalogados e visíveis no mapa como "em breve". Precisam ser escritos um a um. |
 | **Verificação em corpus** | Os blocos foram curados manualmente a partir de linguagem de alta frequência, mas **não passaram por verificação automatizada contra COCA/BNC**. Trate como material revisado, não como corpus validado. Se algum chunk soar estranho, confira no Cambridge ou Oxford Learner's. |
 | **Roleplay com IA** | Exigiria chave de API e conexão — fora do escopo "roda local sem depender de nada". |
 | **Avaliação de pronúncia por fonema** | O navegador devolve texto, não fonemas. A pronúncia é trabalhada por percepção, shadowing e autogravação. |

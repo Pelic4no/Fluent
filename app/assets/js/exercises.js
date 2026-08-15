@@ -19,6 +19,46 @@
     });
     return b;
   }
+  /* ---------- Botão de velocidade ----------
+     Antes cada tela tinha a sua própria tartaruga fixa — 0,65× aqui,
+     0,7× ali — e nenhuma delas dava como voltar à velocidade normal
+     sem sair da seção. Pior: no shadowing a tartaruga perdia o sotaque
+     do módulo, então um texto britânico era relido em americano.
+
+     Agora é um botão só, que cicla 0,7× → 1× → 1,25×. O rótulo sempre
+     anuncia a velocidade que o PRÓXIMO clique vai tocar, de modo que o
+     botão se lê como "clique para ouvir a 0,7×". Como no player do
+     listening, a velocidade é um multiplicador sobre a preferência
+     global de voz (Ajustes → voiceRate). */
+  const SPEEDS = [
+    { r: 0.7, label: '🐢 0,7×' },
+    { r: 1, label: '🔊 1×' },
+    { r: 1.25, label: '🐇 1,25×' }
+  ];
+
+  function speedBtn(text, opts) {
+    opts = opts || {};
+    let i = 0;
+    const b = el('button', {
+      class: 'btn ghost sm',
+      title: 'Ouvir nesta velocidade; clique de novo para trocar',
+      text: SPEEDS[0].label
+    });
+    b.addEventListener('click', async e => {
+      e.stopPropagation();
+      const s = SPEEDS[i];
+      i = (i + 1) % SPEEDS.length;
+      b.textContent = SPEEDS[i].label;          // anuncia o próximo clique
+      b.classList.add('playing');
+      const t = typeof text === 'function' ? text() : text;
+      await Speech.speak(t, Object.assign({}, opts, {
+        rate: s.r * (Store.S.profile.voiceRate || 0.95)
+      }));
+      b.classList.remove('playing');
+    });
+    return b;
+  }
+
   function firstExample(it) {
     return (it.examples && it.examples[0]) ? it.examples[0] : null;
   }
@@ -805,7 +845,7 @@
         r.append(el('div', { class: 'ex-prompt', text: 'Ouça e escreva exatamente o que você ouviu.' }));
         const ctrls = el('div', { class: 'row', style: { marginBottom: '12px' } }, [
           el('button', { class: 'btn', text: '🔊 Ouvir', onclick: () => Speech.speak(q.text, { rate: .95 }) }),
-          el('button', { class: 'btn ghost sm', text: '🐢 Devagar', onclick: () => Speech.speak(q.text, { rate: .65 }) })
+          speedBtn(q.text)
         ]);
         r.append(ctrls);
         Speech.speak(q.text, { rate: .95 });
@@ -853,7 +893,7 @@
       runSequence(root, p.questions, api, (r, q, next, a) => {
         r.append(el('div', { class: 'row', style: { marginBottom: '14px' } }, [
           el('button', { class: 'btn', text: '🔊 Ouvir de novo', onclick: () => Speech.speak(q.audio, { rate: .95 }) }),
-          el('button', { class: 'btn ghost sm', text: '🐢', onclick: () => Speech.speak(q.audio, { rate: .7 }) })
+          speedBtn(q.audio)
         ]));
         Speech.speak(q.audio, { rate: .95 });
         renderMCQ(r, q, next, a, 'listening_quiz', 'R3');
@@ -1180,5 +1220,5 @@
     return out.slice(0, 5);
   }
 
-  global.Exercises = { ALL, BY_ID, compose, audioBtn, clozeOf, runSequence, renderMCQ, fbBox, exampleWith };
+  global.Exercises = { ALL, BY_ID, compose, audioBtn, speedBtn, SPEEDS, clozeOf, runSequence, renderMCQ, fbBox, exampleWith };
 })(window);

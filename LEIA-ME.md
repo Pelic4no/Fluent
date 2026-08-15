@@ -30,8 +30,8 @@ A plataforma sempre tenta usar uma voz americana e uma britânica, porque o Docu
 
 ### Estrutura
 - **386 módulos catalogados** em 30 categorias, exatamente como no Documento 3, com nível, trilha (central/eletiva) e pré-requisito.
-- **60 módulos escritos por extenso e jogáveis**, cobrindo Pre-A1 → C1 (lista no fim deste arquivo).
-- **598 itens lexicais** e mais de 175 registros de interferência PT→EN no repositório.
+- **80 módulos escritos por extenso e jogáveis**, cobrindo Pre-A1 → C1 (lista no fim deste arquivo).
+- **798 itens lexicais** e mais de 235 registros de interferência PT→EN no repositório.
 
 ### As 14 seções de cada módulo (Documento 4)
 Cabeçalho e objetivos · Ativação · Listening principal · Texto principal · Compreensão · Noticing de chunks · Pronúncia · Gramática contextualizada · Armadilha PT→EN · Jogos · Construção de frases · Shadowing · Tarefa de produção · Fechamento e envio ao SRS.
@@ -75,7 +75,7 @@ Sendo direto sobre os limites:
 
 | Item | Situação |
 |---|---|
-| **Os outros 326 módulos** | Estão catalogados e visíveis no mapa, marcados como "em breve". O conteúdo precisa ser escrito um a um. |
+| **Os outros 306 módulos** | Estão catalogados e visíveis no mapa, marcados como "em breve". O conteúdo precisa ser escrito um a um. |
 | **Roleplay com IA (Doc 5 §C7)** | Exigiria uma chave de API e conexão. Fora do escopo "roda local sem depender de nada". |
 | **Avaliação automática de pronúncia por fonema** | O reconhecimento de fala do navegador devolve texto, não fonemas. A pronúncia é trabalhada por percepção (pares mínimos), shadowing e autogravação. |
 | **Áudio humano autêntico** | Usa TTS neural do sistema. O Documento 4 §7 recomenda TTS para A1–A2 e áudio humano a partir do B1 — a segunda metade fica pendente. |
@@ -149,6 +149,16 @@ Tudo vive no `localStorage` do seu navegador. Nada trafega pela rede.
 | A1 | TRV-A1-02 | On the Plane | Viagens |
 | A1 | REL-A1-02 | Friends and People in My Life | Relacionamentos |
 | A1 | TEC-A1-01 | Devices and Basic Actions | Tecnologia |
+| A2 | FUN-A2-01 | Starting, Keeping and Ending a Conversation | ⭐ Funções |
+| A2 | FUN-A2-02 | Apologizing Properly | ⭐ Funções |
+| A2 | PRO-A2-01 | /ɪ/ vs /iː/: *ship / sheep* | ⭐ Pronúncia |
+| A2 | PRO-A2-02 | /æ/ vs /ɛ/: *bad / bed* | ⭐ Pronúncia |
+| A2 | PRO-A2-03 | The -ed Ending: /t/ /d/ /ɪd/ | ⭐ Pronúncia |
+| A2 | PRO-A2-04 | The -s Ending: /s/ /z/ /ɪz/ | ⭐ Pronúncia |
+| A2 | PTX-A2-01 | Do / Make / Take / Get: The Four Traps | ⭐ Interferência PT→EN |
+| A2 | PTX-A2-02 | Bored vs Boring: -ed / -ing Adjectives | ⭐ Interferência PT→EN |
+| A2 | PTX-A2-03 | False Friends Level 2: *college, parents, library* | ⭐ Interferência PT→EN |
+| A2 | DAY-A2-01 | Describing Your Week in Detail | Cotidiano |
 | B1 | WRK-B1-02 | Job Interviews: Answering Common Questions | Trabalho |
 | B1 | PTX-B1-01 | Present Perfect vs Past Simple | ⭐ Interferência PT→EN |
 | B1 | WRK-B1-01 | Writing Professional Emails | Trabalho |
