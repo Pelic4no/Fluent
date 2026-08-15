@@ -43,8 +43,28 @@ window.CONTENT_FILES = [
   'trv-a1-02.js',   // On the Plane
   'rel-a1-02.js',   // Friends and People in My Life
   'tec-a1-01.js',   // Devices and Basic Actions
+  'sho-a1-02.js',   // Clothes Shopping: Sizes and Fitting
+  'hea-a1-02.js',   // At the Pharmacy
+  'bod-a1-02.js',   // Describing People's Appearance
+  'ent-a1-01.js',   // Free Time and Hobbies
+  'nat-a1-01.js',   // Animals and Pets
 
   /* ---------- A2 ---------- */
+  'gov-a2-01.js',   // Filling In Forms and Applications
+  'gov-a2-02.js',   // Understanding Official Instructions
+  'emo-a2-02.js',   // Personality Adjectives
+  'wrk-a2-02.js',   // Describing What You Do
+  'foo-a2-03.js',   // Supermarket and Grocery Shopping
+  'fun-a2-01.js',   // Starting, Keeping and Ending a Conversation ⭐ FUN
+  'fun-a2-02.js',   // Apologizing Properly                        ⭐ FUN
+  'pro-a2-01.js',   // /ɪ/ vs /iː/: ship / sheep                   ⭐ PRO
+  'pro-a2-02.js',   // /æ/ vs /ɛ/: bad / bed                       ⭐ PRO
+  'pro-a2-03.js',   // The -ed Ending: /t/ /d/ /ɪd/                ⭐ PRO
+  'pro-a2-04.js',   // The -s Ending: /s/ /z/ /ɪz/                 ⭐ PRO
+  'ptx-a2-01.js',   // Do / Make / Take / Get: The Four Traps      ⭐ PTX
+  'ptx-a2-02.js',   // Bored vs Boring: -ed / -ing Adjectives      ⭐ PTX
+  'ptx-a2-03.js',   // False Friends Level 2                       ⭐ PTX
+  'day-a2-01.js',   // Describing Your Week in Detail
   'fun-a2-03.js',   // Making Requests and Complaints Politely ⭐ FUN
   'foo-a2-04.js',   // Something's Wrong With My Order
   'emo-a2-01.js',   // Basic Feelings and Moods
